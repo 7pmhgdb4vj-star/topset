@@ -27,7 +27,7 @@ export function ConfirmDialog({
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
         <AlertDialog.Overlay className="dialog-overlay fixed inset-0 z-[60] bg-black/70" />
-        <AlertDialog.Content className="dialog-card fixed inset-x-3 bottom-[max(env(safe-area-inset-bottom),0.75rem)] z-[70] mx-auto max-w-[28.5rem] rounded-sheet bg-raised p-5 outline-none">
+        <AlertDialog.Content className="dialog-card fixed inset-x-3 bottom-[max(var(--safe-bottom),0.75rem)] z-[70] mx-auto max-w-[28.5rem] rounded-sheet bg-raised p-5 outline-none">
           <AlertDialog.Title className="text-title3 font-semibold text-fg">{title}</AlertDialog.Title>
           <AlertDialog.Description className="mt-1.5 text-subhead text-fg-muted">
             {description}

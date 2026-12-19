@@ -123,11 +123,11 @@
   padding-top: env(safe-area-inset-top);
 }
 @utility pb-safe {
-  padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: var(--safe-bottom);
 }
 /* Bottom inset for sheets: the home indicator, or a comfortable minimum. */
 @utility pb-sheet {
-  padding-bottom: max(env(safe-area-inset-bottom), 1.25rem);
+  padding-bottom: max(var(--safe-bottom), 1.25rem);
 }
 @utility no-scrollbar {
   scrollbar-width: none;
@@ -154,10 +154,20 @@
     text-size-adjust: 100%;
   }
 
+  :root {
+    /* Height of the app, and the room the home indicator needs. Both change below. */
+    --app-h: 100dvh;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
   html,
   body,
   #root {
     height: 100%;
+  }
+
+  html {
+    overscroll-behavior: none;
   }
 
   body {
@@ -180,6 +190,37 @@
     -webkit-touch-callout: none;
     user-select: none;
     touch-action: manipulation;
+  }
+
+  /*
+   * Installed on an iPhone, the app is drawn behind the status bar, but iOS starts it one status
+   * bar short of the screen. It grows to the full screen only when the page itself is that tall,
+   * and a fixed layer does not count: the tab bar would stop above an empty strip. So the
+   * installed app sizes the page to the screen and keeps the body in normal flow.
+   *
+   * The viewport plus the top inset is the screen while the viewport is short. 100lvh caps it
+   * once the viewport is right, and wherever there is no inset to add.
+   *
+   * `inset: 0` stays on the body because an open sheet pins it with `position: fixed`.
+   */
+  @media (display-mode: standalone), (display-mode: fullscreen) {
+    :root:not(.viewport-short) {
+      --app-h: min(100lvh, calc(100dvh + env(safe-area-inset-top, 0px)));
+      height: var(--app-h);
+      overflow: hidden;
+    }
+    :root:not(.viewport-short) body {
+      position: static;
+    }
+  }
+
+  /*
+   * Set by lib/viewport.ts when a system version keeps the short viewport anyway. The fixed
+   * layout then keeps everything on screen, and the strip left below the app already clears
+   * the home indicator, so the tab bar does not add room for it a second time.
+   */
+  :root.viewport-short {
+    --safe-bottom: max(0px, calc(env(safe-area-inset-bottom, 0px) - (100lvh - 100dvh)));
   }
 
   /* Where the platform draws scrollbars (desktop), keep them quiet. Touch devices overlay theirs. */

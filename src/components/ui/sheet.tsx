@@ -56,7 +56,7 @@ export function SheetContent({
       <Drawer.Overlay className="fixed inset-0 z-40 bg-black/60" />
       <Drawer.Content
         className={cn(
-          'fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[calc(100dvh-env(safe-area-inset-top)-0.75rem)] w-full max-w-[30rem] flex-col',
+          'fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[calc(var(--app-h)-env(safe-area-inset-top)-0.75rem)] w-full max-w-[30rem] flex-col',
           'rounded-t-sheet bg-surface outline-none',
           className,
         )}
